@@ -1,0 +1,205 @@
+
+/* css para barra superior, indice desplegable y bread-crumbs*/
+
+
+nav.ltx_TOC.ltx_toc_toc {
+  --fondo:  #003152;
+  --fondo-panel: rgba(0, 49, 82, 0.80);   /* fondo traslucido del desplegable */
+  --texto:  #ffffff;   /* texto y enlaces */
+  --acento: #ffd27a;   /* ☰, flecha y enlaces al pasar el cursor */
+  --linea:  #4f6d96;   /* líneas separadoras */
+
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  margin: 0; height: 2.5rem;
+  background: var(--fondo); color: var(--texto);
+  border-bottom: 1px solid var(--linea);
+  transition: trasnform 0.25s ease;
+}
+
+nav.ltx_TOC.ltx_toc_toc > h6.ltx_title_contents {
+  box-sizing: border-box;
+  width: 100%;
+  max-inline-size: none;
+  margin: 0; padding: 0 1rem; height: 2.5rem;
+  display: flex; align-items: center; gap: 1rem; white-space: nowrap;
+  cursor: default; color: var(--texto);
+  font:normal 1rem/1.2 var (--headings-font-family); /* tipografia de los encavezados de ar5iv*/
+}
+
+/*Boton del indice (icono + nombre)*/
+.barra-boton {display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              flex-shrink: 0;
+              -webkit-user-select: none; user-select: none;
+}
+
+/* formato para la palabra indice*/
+nav.ltx_TOC.ltx_toc_toc .barra-etiqueta {
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+/* el icono del indice */
+.barra-icono {--ico: 1.3rem;                 /* tamaño del ícono */
+              color: var(--acento);
+              font-size: 0;                  /* oculta el carácter ☰/✕ que escribe el JS */
+              width: var(--ico);
+              height: var(--ico);
+              position: relative;
+              top: 0.1rem;                  /*ajuste vertical*/
+            }
+
+.barra-icono::before,
+.barra-icono::after {content: "";
+              position: absolute; left: 0; right: 0; top: 50%;
+              height: calc(var(--ico) * 0.11);
+              margin-top: calc(var(--ico) * -0.055);
+              background: currentColor;
+              border-radius: 2px;
+            }
+/* menú cerrado: tres barras */
+.barra-icono::before {
+              box-shadow: 0 calc(var(--ico) * -0.3) 0 currentColor,
+                          0 calc(var(--ico) *  0.3) 0 currentColor;
+            }
+/* menú abierto: una X */
+.barra-boton[aria-expanded="true"] .barra-icono::before {
+              box-shadow: none;
+              transform: rotate(45deg);
+            }
+.barra-boton[aria-expanded="true"] .barra-icono::after {
+              transform: rotate(-45deg);
+            }
+
+/* Panel desplegable del indice general: solo del ancho de su contenido */
+nav.ltx_TOC.ltx_toc_toc > .ltx_toclist {
+  display: none;
+  position: absolute; top: 100%; left: 0;
+  width: max-content; max-width: min(90vw, 32rem);
+  max-height: calc(100vh - 3.5rem);
+  max-height: calc(100dvh - 3.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0; padding: 0.5rem 1rem 1rem 2rem;
+  background: var(--fondo-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--linea); border-top: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+nav.ltx_TOC.ltx_toc_toc.open > .ltx_toclist { display: block; }
+
+nav.ltx_TOC.ltx_toc_toc a,
+nav.ltx_TOC.ltx_toc_toc a:visited { color: var(--texto); }
+nav.ltx_TOC.ltx_toc_toc a:hover   { color: var(--acento); }
+
+/*Bibliografia alineada */
+nav.ltx_TOC.ltx_toc_toc .ltx_toclist > .ltx_tocentry_bibliography {
+  margin-inline-start: 0;
+}
+
+/*Titulo*/
+.barra-titulo {
+  flex: 1 1 0; min-width: 0;
+  text-align: center; font-weight: normal;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.barra-titulo a {text-decoration: none; }
+
+/*Logos*/
+.barra-logos {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.barra-logo-enlace {display: flex; align-items: center; }
+.barra-logo-enlace:hover img {opacity: 0.8; }
+
+.barra-logo-1 { height: 2rem; }
+.barra-logo-2 { height: 2rem; }
+
+nav.ltx_TOC.ltx_toc_toc img.barra-logo {
+      background: none;
+    } /*quita fondo blanco de imagenes*/
+
+
+/* Esto es para el boton de "regresar"
+.barra-atras {
+      font-size: 0.8rem;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1;
+      padding: 0.3rem 0.7rem;
+      border: none;
+      border-radius: 0.4rem;
+      background: rgba(255, 255, 255, 0.18);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .barra-atras:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    */
+
+/*bread-crumbs (migajas)*/
+.barra-migas {
+  --migas-texto: var(--text-color, #333);       /* sigue el modo claro/oscuro de ar5iv */
+  position: fixed; top: 2.5rem; left: 0; right: 0; z-index: 99;
+  box-sizing: border-box;
+  padding: 0.3rem 1rem;
+  background: rgba(110, 110, 110, 0.22);        /* gris translúcido */
+  background: color-mix(in srgb, var(--migas-texto) 14%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: normal 0.75rem/1.2 var(--headings-font-family);
+  color: var(--migas-texto);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: transform 0.25s ease;
+}
+
+.barra-migas::-webkit-scrollbar { display: none; }
+
+.barra-migas ol {
+  display: flex; margin: 0; padding: 0;
+  list-style: none; white-space: nowrap;
+}
+
+.barra-migas li + li::before { content: "›"; margin: 0 0.5em; opacity: 0.6; }
+.barra-migas a { color: var(--migas-texto); text-decoration: none; }
+.barra-migas a:hover { text-decoration: underline; }
+.barra-migas a[aria-current="page"] { font-weight: 600; }
+
+/* Barra de bread-crumbs se esconde al bajar */
+.barra-migas.oculta { transform: translateY(calc(-100% - 2.5rem));
+}
+
+/*Ajustes de pagina*/
+html { scroll-padding-top: 5rem; }
+.ltx_page_content { margin-top: 5.5rem; }
+
+/*sin resaltar al seleccionar*/
+:target {background-color: transparent;
+        box-shadow: none;
+        animation: none;
+      }
+
+/*Pantallas angostas*/
+@media (max-width: 600px) {
+  .barra-etiqueta { display: none; }           /* se oculta "Índice general", queda el ☰ */
+  .barra-logo-enlace:nth-child(2) { display: none; }   /* oculta el segundo logo completo */
+
+/*bread-crumbs se colapsa en pantallas angostas*/
+.barra-migas li {display: none;}
+.barra-migas li:nth-last-child(2),
+.barra-migas li:only-child{display: block; }
+.barra-migas li:nth-last-child(2)::before{
+  content: "‹"; margin: 0 0.4em 0 0; opacity: 0.8; font-size: 1.1em;
+}
+.barra-migas a {display: inline-block; padding: 0.15rem 0; }
+}
